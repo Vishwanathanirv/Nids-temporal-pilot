@@ -1,0 +1,24 @@
+STATEMENT (Pilot evidence), check it reads naturally:
+In a pilot on improved CIC-IDS2017 (github.com/Vishwanathanirv/nids-temporal-pilot), attack-detection F1 fell from 0.999 to 0.468 for MLP and from 1.000 to 0.000 for XGBoost when training on Monday–Wednesday and testing on Thursday–Friday instead of using a random split, over 5 seeds.
+
+Per-model change (random -> time-ordered):
+  MLP: 0.999 -> 0.468 (drop 0.532)
+  XGBoost: 1.000 -> 0.000 (drop 0.999)
+
+Time-ordered recall by attack (mean over seeds):
+  MLP      Botnet                           recall 0.000  (NOT seen in training, n=736)
+  MLP      Infiltration                     recall 0.000  (NOT seen in training, n=36)
+  MLP      Web Attack - Brute Force         recall 0.000  (NOT seen in training, n=73)
+  MLP      Web Attack - XSS                 recall 0.000  (NOT seen in training, n=18)
+  MLP      Infiltration - Portscan          recall 0.007  (NOT seen in training, n=17941)
+  MLP      Portscan                         recall 0.033  (NOT seen in training, n=39766)
+  MLP      Web Attack - SQL Injection       recall 0.061  (NOT seen in training, n=13)
+  MLP      DDoS                             recall 0.997  (NOT seen in training, n=23786)
+  XGBoost  Botnet                           recall 0.000  (NOT seen in training, n=736)
+  XGBoost  Infiltration                     recall 0.000  (NOT seen in training, n=36)
+  XGBoost  Infiltration - Portscan          recall 0.000  (NOT seen in training, n=17941)
+  XGBoost  Web Attack - Brute Force         recall 0.000  (NOT seen in training, n=73)
+  XGBoost  Web Attack - XSS                 recall 0.000  (NOT seen in training, n=18)
+  XGBoost  DDoS                             recall 0.000  (NOT seen in training, n=23786)
+  XGBoost  Portscan                         recall 0.000  (NOT seen in training, n=39766)
+  XGBoost  Web Attack - SQL Injection       recall 0.077  (NOT seen in training, n=13)

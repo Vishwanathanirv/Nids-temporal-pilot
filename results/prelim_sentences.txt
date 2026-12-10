@@ -1,0 +1,20 @@
+PRELIMINARY (exploratory) results, mean window F1 over seeds:
+ delay      strategy  f1_mean  f1_std  updates
+     0 always-update   0.7372  0.0238     45.0
+     0       coupled   0.6725  0.0445      7.0
+     0     decoupled   0.7509  0.0236      8.6
+     0        static   0.2471  0.0099      0.0
+     1 always-update   0.6834  0.0294     44.0
+     1       coupled   0.6334  0.0484      7.0
+     1     decoupled   0.6839  0.0124     10.6
+     1        static   0.2471  0.0099      0.0
+     3 always-update   0.6058  0.0352     42.0
+     3       coupled   0.5738  0.0623      7.0
+     3     decoupled   0.5925  0.0359     11.4
+     3        static   0.2471  0.0099      0.0
+
+delay 0: static 0.247 | always-update 0.737 | decoupled 0.751 | coupled 0.672 (coupled - decoupled = -0.078; coupled updates 7.0 vs always 45.0)
+delay 1: static 0.247 | always-update 0.683 | decoupled 0.684 | coupled 0.633 (coupled - decoupled = -0.050; coupled updates 7.0 vs always 44.0)
+delay 3: static 0.247 | always-update 0.606 | decoupled 0.593 | coupled 0.574 (coupled - decoupled = -0.019; coupled updates 7.0 vs always 42.0)
+
+Send this whole file to Claude. Do not write a claim from it yourself: the honest sentence depends on whether coupled beats decoupled AND always-update.
