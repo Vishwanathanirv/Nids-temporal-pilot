@@ -43,7 +43,7 @@ def main():
                      f"attack-detection F1 fell from {' and from '.join(parts)} when training on Monday–Wednesday "
                      f"and testing on Thursday–Friday instead of using a random split, over {n_seeds} seeds.")
     else:
-        lines.append("WARNING: F1 did not clearly drop for every model. Send the numbers to Claude before "
+        lines.append("WARNING: F1 did not clearly drop for every model. Check the numbers before "
                      "writing anything; the Statement sentence must change.")
     lines.append("")
     lines.append("Per-model change (random -> time-ordered):")
@@ -65,7 +65,7 @@ def main():
     out = os.path.join(RESULTS, "sentences.txt")
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print(f"\nREADME table updated. Saved {out}. Send this output to Claude.")
+    print(f"\nREADME table updated. Saved {out}.")
 
 
 if __name__ == "__main__":

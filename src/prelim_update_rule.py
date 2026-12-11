@@ -182,7 +182,7 @@ def main():
                      f" (coupled - decoupled = {c - dc:+.3f}; coupled updates {t.loc['coupled', 'updates']:.1f}"
                      f" vs always {t.loc['always-update', 'updates']:.1f})")
     lines.append("")
-    lines.append("Send this whole file to Claude. Do not write a claim from it yourself: "
+    lines.append("Do not write a claim from this file alone: "
                  "the honest sentence depends on whether coupled beats decoupled AND always-update.")
     open(os.path.join(a.out, "prelim_sentences.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))

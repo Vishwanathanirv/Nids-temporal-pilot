@@ -17,4 +17,4 @@ delay 0: static 0.247 | always-update 0.737 | decoupled 0.751 | coupled 0.672 (c
 delay 1: static 0.247 | always-update 0.683 | decoupled 0.684 | coupled 0.633 (coupled - decoupled = -0.050; coupled updates 7.0 vs always 44.0)
 delay 3: static 0.247 | always-update 0.606 | decoupled 0.593 | coupled 0.574 (coupled - decoupled = -0.019; coupled updates 7.0 vs always 42.0)
 
-Send this whole file to Claude. Do not write a claim from it yourself: the honest sentence depends on whether coupled beats decoupled AND always-update.
+Do not write a claim from this file alone: the honest sentence depends on whether coupled beats decoupled AND always-update.
