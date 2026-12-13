@@ -15,6 +15,14 @@ Strategies compared (same frozen features, same final layer, same update step):
   coupled (ours) : KL divergence between class frequencies of the latest labelled window and the
                    window N steps earlier triggers the update, and the SAME frequencies set the
                    class weights alpha_c ~ p_c^(-beta)
+  coupled-est    : same rule, but the class mix of the CURRENT window is estimated from unlabelled
+                   traffic with black-box shift estimation (Lipton et al., ICML 2018):
+                   p_hat = (q - FPR) / (TPR - FPR), where q is the share of flows the detector flags
+                   and TPR/FPR come from the most recent labelled windows. The trigger compares p_hat
+                   with the mix at the last update, so it does not wait for labels; the update itself
+                   uses the newest labelled window, weighted by p_hat.
+                   Settings fixed BEFORE running: tau=0.05, beta=0.5, TPR/FPR from the last 3
+                   labelled windows (training data before any are available), 3 epochs.
 
 Simplifications vs. the full research plan (state these when reporting):
   - class-weighted log loss instead of focal loss
@@ -70,11 +78,52 @@ def run_stream(H_tr, y_tr, H_te, y_te, strategy, window, delay, seed,
     wins = [slice(i * window, (i + 1) * window) for i in range(n_win)]
     labelled, freqs, err_hist = [], [], []
     scores, updates = [], 0
+    preds_at_time = {}
+    p_last_update = np.array([np.mean(y_tr == 0), np.mean(y_tr == 1)])
+
+    def rates(H, y):
+        pr = head.predict(H)
+        tpr = np.mean(pr[y == 1] == 1) if (y == 1).any() else np.nan
+        fpr = np.mean(pr[y == 0] == 1) if (y == 0).any() else np.nan
+        return tpr, fpr
+
+    tpr0, fpr0 = rates(H_tr, y_tr)
 
     for i, w in enumerate(wins):
         pred = head.predict(H_te[w])
+        preds_at_time[i] = pred
         scores.append(f1(y_te[w], pred))
         err_hist.append(float(np.mean(pred != y_te[w])))
+
+        if strategy == "coupled-est":
+            # Estimate the current window's class mix WITHOUT its labels.
+            recent = labelled[-3:]
+            if recent:
+                Hr = np.vstack([H_te[wins[k]] for k in recent])
+                yr = np.concatenate([y_te[wins[k]] for k in recent])
+                tpr, fpr = rates(Hr, yr)
+                tpr = tpr0 if np.isnan(tpr) else tpr
+                fpr = fpr0 if np.isnan(fpr) else fpr
+            else:
+                tpr, fpr = tpr0, fpr0
+            q = float(np.mean(pred == 1))
+            p1 = (q - fpr) / (tpr - fpr) if (tpr - fpr) > 0.1 else q
+            p1 = float(np.clip(p1, 1e-3, 1 - 1e-3))
+            p_hat = np.array([1 - p1, p1])
+            j = i - delay
+            if j >= 0:
+                labelled.append(j)
+            if kl(p_hat, p_last_update) > tau:
+                # Update on the newest window whose labels have arrived.
+                if labelled:
+                    Hj, yj = H_te[wins[labelled[-1]]], y_te[wins[labelled[-1]]]
+                    a = np.power(np.clip(p_hat, 1e-3, None), -beta)
+                    a = a / a.sum() * 2
+                    for _ in range(epochs):
+                        head.partial_fit(Hj, yj, sample_weight=a[yj])
+                    updates += 1
+                    p_last_update = p_hat
+            continue
 
         j = i - delay
         if j < 0:
@@ -136,7 +185,7 @@ def main():
     X_te, y_te = te[feats].values, (te["label"] != "BENIGN").astype(int).values
 
     rows, curves = [], {}
-    strategies = ["static", "always-update", "decoupled", "coupled"]
+    strategies = ["static", "always-update", "decoupled", "coupled", "coupled-est"]
     for seed in a.seeds:
         base = make_pipeline(StandardScaler(),
                              MLPClassifier(hidden_layer_sizes=(64, 32), early_stopping=True,
@@ -177,13 +226,14 @@ def main():
     lines = ["PRELIMINARY (exploratory) results, mean window F1 over seeds:", summ.to_string(index=False), ""]
     for d in a.delays:
         t = summ[summ.delay == d].set_index("strategy")
-        c, dc, st, al = (t.loc[k, "f1_mean"] for k in ["coupled", "decoupled", "static", "always-update"])
-        lines.append(f"delay {d}: static {st:.3f} | always-update {al:.3f} | decoupled {dc:.3f} | coupled {c:.3f}"
-                     f" (coupled - decoupled = {c - dc:+.3f}; coupled updates {t.loc['coupled', 'updates']:.1f}"
-                     f" vs always {t.loc['always-update', 'updates']:.1f})")
+        c, ce, dc, st, al = (t.loc[k, "f1_mean"] for k in
+                             ["coupled", "coupled-est", "decoupled", "static", "always-update"])
+        lines.append(f"delay {d}: static {st:.3f} | always-update {al:.3f} | decoupled {dc:.3f} | "
+                     f"coupled {c:.3f} | coupled-est {ce:.3f} (coupled-est - decoupled = {ce - dc:+.3f}; "
+                     f"updates: coupled-est {t.loc['coupled-est', 'updates']:.1f}, "
+                     f"decoupled {t.loc['decoupled', 'updates']:.1f}, always {t.loc['always-update', 'updates']:.1f})")
     lines.append("")
-    lines.append("Do not write a claim from this file alone: "
-                 "the honest sentence depends on whether coupled beats decoupled AND always-update.")
+    lines.append("Exploratory result: compare the coupled rule with both the decoupled baseline and always-update.")
     open(os.path.join(a.out, "prelim_sentences.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 

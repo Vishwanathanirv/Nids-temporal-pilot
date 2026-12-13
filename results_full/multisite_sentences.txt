@@ -1,0 +1,28 @@
+EXPLORATORY multi-site results, mean F1 of honest sites over seeds:
+  sites  byzantine         rule   mean    std
+    iid          0   loss-based 0.9482 0.0003
+    iid          0         mean 0.9482 0.0005
+    iid          0       median 0.9483 0.0007
+    iid          0 trimmed-mean 0.9483 0.0007
+    iid          1   loss-based 0.9483 0.0003
+    iid          1         mean 0.2387 0.0040
+    iid          1       median 0.9484 0.0001
+    iid          1 trimmed-mean 0.9484 0.0001
+    iid          2   loss-based 0.9476 0.0006
+    iid          2         mean 0.1016 0.0012
+    iid          2       median 0.9481 0.0004
+    iid          2 trimmed-mean 0.9481 0.0004
+non-iid          0   loss-based 0.8952 0.0012
+non-iid          0         mean 0.9442 0.0000
+non-iid          0       median 0.9369 0.0006
+non-iid          0 trimmed-mean 0.9369 0.0006
+non-iid          1   loss-based 0.8319 0.0024
+non-iid          1         mean 0.3255 0.0016
+non-iid          1       median 0.9276 0.0008
+non-iid          1 trimmed-mean 0.9276 0.0008
+non-iid          2   loss-based 0.9254 0.0001
+non-iid          2         mean 0.2096 0.0019
+non-iid          2       median 0.8582 0.0009
+non-iid          2 trimmed-mean 0.8582 0.0009
+
+Exploratory: small models, a synthetic site split and one simple attack.

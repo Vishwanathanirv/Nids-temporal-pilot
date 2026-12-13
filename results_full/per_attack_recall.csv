@@ -1,0 +1,73 @@
+model,split,attack,seen_in_training,n_test,recall_mean,recall_std
+MLP,random,Botnet,True,214,0.9964,0.0037
+MLP,random,DDoS,True,28600,1.0,0.0
+MLP,random,DoS GoldenEye,True,2241,0.9989,0.0007
+MLP,random,DoS Hulk,True,47580,1.0,0.0
+MLP,random,DoS Slowhttptest,True,500,0.9966,0.0016
+MLP,random,DoS Slowloris,True,1129,0.9981,0.001
+MLP,random,FTP-Patator,True,1212,0.9988,0.0018
+MLP,random,Heartbleed,True,1,0.8667,0.1633
+MLP,random,Infiltration,True,13,0.5495,0.1216
+MLP,random,Infiltration - Portscan,True,21714,0.9991,0.0003
+MLP,random,Portscan,True,47484,0.9998,0.0001
+MLP,random,SSH-Patator,True,908,0.9952,0.003
+MLP,random,Web Attack - Brute Force,True,23,0.96,0.0455
+MLP,random,Web Attack - SQL Injection,True,7,0.1333,0.2981
+MLP,random,Web Attack - XSS,True,3,1.0,0.0
+MLP,time-ordered,Botnet,False,736,0.0,0.0
+MLP,time-ordered,DDoS,False,95144,0.9958,0.0026
+MLP,time-ordered,Infiltration,False,36,0.0,0.0
+MLP,time-ordered,Infiltration - Portscan,False,71767,0.0022,0.0033
+MLP,time-ordered,Portscan,False,159066,0.0205,0.0159
+MLP,time-ordered,Web Attack - Brute Force,False,73,0.0,0.0
+MLP,time-ordered,Web Attack - SQL Injection,False,13,0.0154,0.0344
+MLP,time-ordered,Web Attack - XSS,False,18,0.0,0.0
+MLP,within-day,Botnet,True,295,0.9892,0.0167
+MLP,within-day,DDoS,True,18737,1.0,0.0
+MLP,within-day,DoS GoldenEye,True,4854,0.9973,0.003
+MLP,within-day,DoS Hulk,True,4068,1.0,0.0
+MLP,within-day,DoS Slowhttptest,True,4,1.0,0.0
+MLP,within-day,FTP-Patator,True,1818,0.9993,0.0006
+MLP,within-day,Infiltration,True,2,0.5,0.0
+MLP,within-day,Infiltration - Portscan,True,26934,0.999,0.0002
+MLP,within-day,Portscan,True,65621,0.9997,0.0003
+MLP,within-day,SSH-Patator,True,1353,0.9953,0.0008
+MLP,within-day,Web Attack - Brute Force,True,28,0.9643,0.0
+MLP,within-day,Web Attack - SQL Injection,True,5,0.08,0.1095
+MLP,within-day,Web Attack - XSS,True,5,1.0,0.0
+XGBoost,random,Botnet,True,214,0.9973,0.0025
+XGBoost,random,DDoS,True,28600,1.0,0.0
+XGBoost,random,DoS GoldenEye,True,2241,0.9998,0.0002
+XGBoost,random,DoS Hulk,True,47580,1.0,0.0
+XGBoost,random,DoS Slowhttptest,True,500,1.0,0.0
+XGBoost,random,DoS Slowloris,True,1129,0.9995,0.0005
+XGBoost,random,FTP-Patator,True,1212,1.0,0.0
+XGBoost,random,Heartbleed,True,1,0.95,0.1
+XGBoost,random,Infiltration,True,13,0.781,0.1412
+XGBoost,random,Infiltration - Portscan,True,21714,0.9998,0.0001
+XGBoost,random,Portscan,True,47484,0.9999,0.0
+XGBoost,random,SSH-Patator,True,908,0.9993,0.001
+XGBoost,random,Web Attack - Brute Force,True,23,0.9691,0.0486
+XGBoost,random,Web Attack - SQL Injection,True,7,0.4524,0.3611
+XGBoost,random,Web Attack - XSS,True,3,1.0,0.0
+XGBoost,time-ordered,Botnet,False,736,0.0,0.0
+XGBoost,time-ordered,DDoS,False,95144,0.0009,0.0
+XGBoost,time-ordered,Infiltration,False,36,0.0,0.0
+XGBoost,time-ordered,Infiltration - Portscan,False,71767,0.0,0.0
+XGBoost,time-ordered,Portscan,False,159066,0.0003,0.0
+XGBoost,time-ordered,Web Attack - Brute Force,False,73,0.0,0.0
+XGBoost,time-ordered,Web Attack - SQL Injection,False,13,0.0769,0.0
+XGBoost,time-ordered,Web Attack - XSS,False,18,0.0,0.0
+XGBoost,within-day,Botnet,True,295,1.0,0.0
+XGBoost,within-day,DDoS,True,18737,1.0,0.0
+XGBoost,within-day,DoS GoldenEye,True,4854,1.0,0.0
+XGBoost,within-day,DoS Hulk,True,4068,1.0,0.0
+XGBoost,within-day,DoS Slowhttptest,True,4,1.0,0.0
+XGBoost,within-day,FTP-Patator,True,1818,1.0,0.0
+XGBoost,within-day,Infiltration,True,2,0.0,0.0
+XGBoost,within-day,Infiltration - Portscan,True,26934,0.9997,0.0
+XGBoost,within-day,Portscan,True,65621,1.0,0.0
+XGBoost,within-day,SSH-Patator,True,1353,1.0,0.0
+XGBoost,within-day,Web Attack - Brute Force,True,28,0.9643,0.0
+XGBoost,within-day,Web Attack - SQL Injection,True,5,0.4,0.0
+XGBoost,within-day,Web Attack - XSS,True,5,1.0,0.0

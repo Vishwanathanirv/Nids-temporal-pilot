@@ -1,0 +1,9 @@
+,,f1,f1,precision,precision,recall,recall,f1_seen,f1_seen
+,,mean,std,mean,std,mean,std,mean,std
+model,split,,,,,,,,
+MLP,random,0.9997,0.0,0.9998,0.0001,0.9996,0.0001,0.9997,0.0
+MLP,time-ordered,0.4619,0.0098,0.9999,0.0,0.3003,0.0083,,
+MLP,within-day,0.9994,0.0001,0.9994,0.0002,0.9994,0.0002,0.9994,0.0001
+XGBoost,random,0.9999,0.0,0.9999,0.0,0.9999,0.0,0.9999,0.0
+XGBoost,time-ordered,0.0008,0.0,0.9771,0.0,0.0004,0.0,,
+XGBoost,within-day,0.9998,0.0,0.9998,0.0,0.9999,0.0,0.9998,0.0

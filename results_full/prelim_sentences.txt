@@ -1,0 +1,23 @@
+PRELIMINARY (exploratory) results, mean window F1 over seeds:
+ delay      strategy  f1_mean  f1_std  updates
+     0 always-update   0.7688  0.0105    181.0
+     0       coupled   0.7004  0.0587     10.0
+     0   coupled-est   0.4364  0.0993      7.4
+     0     decoupled   0.7622  0.0143     12.6
+     0        static   0.2349  0.0066      0.0
+     1 always-update   0.7508  0.0118    180.0
+     1       coupled   0.6903  0.0573     10.0
+     1   coupled-est   0.4663  0.0174      7.4
+     1     decoupled   0.7550  0.0145     16.6
+     1        static   0.2349  0.0066      0.0
+     3 always-update   0.7222  0.0151    178.0
+     3       coupled   0.6690  0.0555     10.0
+     3   coupled-est   0.4567  0.0224      8.2
+     3     decoupled   0.7294  0.0153     21.8
+     3        static   0.2349  0.0066      0.0
+
+delay 0: static 0.235 | always-update 0.769 | decoupled 0.762 | coupled 0.700 | coupled-est 0.436 (coupled-est - decoupled = -0.326; updates: coupled-est 7.4, decoupled 12.6, always 181.0)
+delay 1: static 0.235 | always-update 0.751 | decoupled 0.755 | coupled 0.690 | coupled-est 0.466 (coupled-est - decoupled = -0.289; updates: coupled-est 7.4, decoupled 16.6, always 180.0)
+delay 3: static 0.235 | always-update 0.722 | decoupled 0.729 | coupled 0.669 | coupled-est 0.457 (coupled-est - decoupled = -0.273; updates: coupled-est 8.2, decoupled 21.8, always 178.0)
+
+Exploratory result: compare the coupled rule with both the decoupled baseline and always-update.

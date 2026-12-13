@@ -65,7 +65,7 @@ def main():
     out = os.path.join(RESULTS, "sentences.txt")
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print(f"\nREADME table updated. Saved {out}.")
+    print(f"\nREADME table updated. Saved {out}. ")
 
 
 if __name__ == "__main__":

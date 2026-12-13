@@ -1,0 +1,16 @@
+delay,strategy,f1_mean,f1_std,updates
+0,always-update,0.7688,0.0105,181.0
+0,coupled,0.7004,0.0587,10.0
+0,coupled-est,0.4364,0.0993,7.4
+0,decoupled,0.7622,0.0143,12.6
+0,static,0.2349,0.0066,0.0
+1,always-update,0.7508,0.0118,180.0
+1,coupled,0.6903,0.0573,10.0
+1,coupled-est,0.4663,0.0174,7.4
+1,decoupled,0.755,0.0145,16.6
+1,static,0.2349,0.0066,0.0
+3,always-update,0.7222,0.0151,178.0
+3,coupled,0.669,0.0555,10.0
+3,coupled-est,0.4567,0.0224,8.2
+3,decoupled,0.7294,0.0153,21.8
+3,static,0.2349,0.0066,0.0
